@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="High Impact Ethics and Problem Solving Club — a student-led organization using evidence, reason, and math to maximize positive impact.">
+  <title>HIEP — High Impact Ethics and Problem Solving Club</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="HIEP home"><img src="assets/hiep-logo.webp" alt="HIEP — High Impact Ethics and Problem Solving"></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">What We Do</a><a href="#meetings">Meetings</a><a href="#team">Contact</a>
+      <button class="admin-open" id="adminOpen">Admin sign in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Evidence. Reason. Impact.</p>
+        <h1>Make the biggest positive impact we can.</h1>
+        <p class="lead">A student-led organization across Union County high schools that is dedicated to using evidence, reason, and math to have the biggest positive impact we can with our limited resources.</p>
+        <div class="actions">
+          <a class="button primary" href="#about">Explore what we do</a>
+          <a class="button secondary" href="#join">Join the club</a>
+        </div>
+      </div>
+      <aside class="classroom-card" id="join">
+        <span class="card-label">Google Classroom</span>
+        <div class="class-code" id="classCode">hzynftl3</div>
+        <p>Join using a <strong>personal Google account</strong> (not a school-managed account).</p>
+        <button class="copy-button" id="copyCode">Copy class code</button>
+      </aside>
+    </section>
+
+    <section class="section intro-section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">Our work</p>
+        <h2>What we actually do</h2>
+        <p>We turn questions about doing good into research, discussion, and practical action.</p>
+      </div>
+      <div class="activity-grid">
+        <article class="activity-card"><span class="number">01</span><h3>Learn from experts</h3><p>Host high-impact guest speakers from the effective altruism movement and related fields.</p></article>
+        <article class="activity-card"><span class="number">02</span><h3>Put resources to work</h3><p>Organize fundraisers for highly cost-effective charities and run student “giving games.”</p></article>
+        <article class="activity-card"><span class="number">03</span><h3>Research and debate</h3><p>Evaluate which charities, interventions, and problems are most effective, useful, and pressing.</p></article>
+      </div>
+    </section>
+
+    <section class="section archive-section" id="meetings">
+      <div class="section-heading archive-heading">
+        <div><p class="eyebrow">Accountability & progress</p><h2>Meeting archive</h2><p>Browse meeting records, materials, and documented outcomes.</p></div>
+        <span class="archive-count" id="meetingCount">0 meetings logged</span>
+      </div>
+      <div class="meeting-list" id="meetingList"><div class="empty-state">No meetings have been published yet. Leadership can add the first record through Admin sign in.</div></div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="section-heading"><p class="eyebrow">Get in touch</p><h2>Leadership team</h2><p>Contact details will be added once the team confirms which email addresses should be public.</p></div>
+      <div class="team-grid" id="teamGrid"></div>
+      <p class="independence-note"><strong>Independent student organization.</strong> HIEP is not affiliated with UCVTS and is open to all interested students, including students from other schools and districts.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> HIEP — High Impact Ethics and Problem Solving Club</span><a href="#home">Back to top ↑</a></footer>
+
+  <dialog id="loginDialog" class="modal">
+    <form method="dialog" class="modal-card" id="loginForm">
+      <button class="modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">Leadership access</p><h2>Admin sign in</h2>
+      <p class="muted">Enter the shared leadership password to manage the website content in this browser.</p>
+      <label for="adminPassword">Shared password</label><input id="adminPassword" type="password" autocomplete="current-password" required>
+      <p class="error" id="loginError" aria-live="polite"></p>
+      <button class="button primary full" type="submit">Sign in</button>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog" class="modal admin-modal">
+    <div class="admin-panel">
+      <div class="admin-top"><div><p class="eyebrow">HIEP content manager</p><h2>Website editor</h2></div><button class="modal-close" id="adminClose" aria-label="Close">×</button></div>
+      <div class="admin-warning"><strong>Prototype storage:</strong> changes and uploaded files are saved in this browser only. They will not automatically appear for other visitors or other leaders. See README for the shared publishing setup needed for a live multi-user site.</div>
+      <div class="editor-grid">
+        <section class="editor-block"><h3>Homepage</h3>
+          <label for="editTagline">Main headline</label><input id="editTagline">
+          <label for="editDescription">Club description</label><textarea id="editDescription" rows="4"></textarea>
+          <label for="editClassCode">Google Classroom code</label><input id="editClassCode">
+          <button class="button primary" id="saveHome">Save homepage</button>
+        </section>
+        <section class="editor-block"><h3>Team contacts</h3><p class="muted small">Add an email and role for each leader. Leave email blank until approved for public display.</p><div id="teamEditor"></div><button class="button primary" id="saveTeam">Save team</button></section>
+        <section class="editor-block wide"><h3>Log a meeting</h3>
+          <div class="form-grid">
+            <div><label for="meetingDate">Date</label><input type="date" id="meetingDate"></div>
+            <div><label for="meetingTitle">Meeting title</label><input id="meetingTitle" placeholder="e.g. Introduction to effective giving"></div>
+          </div>
+          <label for="meetingAgenda">Agenda</label><textarea id="meetingAgenda" rows="3" placeholder="What was planned?"></textarea>
+          <label for="meetingMinutes">Meeting minutes</label><textarea id="meetingMinutes" rows="5" placeholder="What happened? Capture decisions and discussion."></textarea>
+          <label for="meetingImpact">Activities and outcomes / impact</label><textarea id="meetingImpact" rows="3" placeholder="Attendance, research completed, outreach, funds raised, next steps..."></textarea>
+          <label for="meetingFiles">Attach slides, agenda, minutes, or other files</label><input id="meetingFiles" type="file" multiple>
+          <p class="muted small">Files are stored in this browser's local storage where possible; large files may exceed browser limits.</p>
+          <button class="button primary" id="addMeeting">Publish meeting record</button>
+        </section>
+      </div>
+      <div class="admin-footer"><button class="button secondary" id="exportData">Export content backup</button><button class="button danger" id="logout">Sign out</button></div>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
